@@ -77,9 +77,11 @@ def test_prompt_budget_and_order():
 
     tokenizer = CharacterTokenizer()
     docs = ["abc" * 100, "xyz" * 100]
-    prompt, raw, removed = render_prompt(tokenizer, "Question?", docs, "B", 550)
+    prompt, raw, removed, shown = render_prompt(tokenizer, "Question?", docs, "B", 550)
     assert raw > 550 >= len(prompt)
     assert removed[0] == removed[1] > 0
+    assert all(text in "".join(prompt) for text in shown)
+    assert all(len(text) < len(doc) for text, doc in zip(shown, docs))
     assert "".join(prompt).index("Document 1") < "".join(prompt).index("Document 2")
     with pytest.raises(ValueError):
         render_prompt(tokenizer, "Question?", docs, "A", 550)

@@ -1,0 +1,1822 @@
+[
+  {
+    "accepted": 123,
+    "contradiction": null,
+    "correct": 75,
+    "coverage": 0.82,
+    "retention": 0.917910447761194,
+    "risk": 0.3902439024390244,
+    "support": 0.0,
+    "system": "C"
+  },
+  {
+    "accepted": 79,
+    "contradiction": null,
+    "correct": 53,
+    "coverage": 0.5266666666666666,
+    "retention": 0.5895522388059702,
+    "risk": 0.3291139240506329,
+    "support": 0.1,
+    "system": "C"
+  },
+  {
+    "accepted": 72,
+    "contradiction": null,
+    "correct": 48,
+    "coverage": 0.48,
+    "retention": 0.5373134328358209,
+    "risk": 0.3333333333333333,
+    "support": 0.2,
+    "system": "C"
+  },
+  {
+    "accepted": 69,
+    "contradiction": null,
+    "correct": 47,
+    "coverage": 0.46,
+    "retention": 0.5149253731343284,
+    "risk": 0.3188405797101449,
+    "support": 0.3,
+    "system": "C"
+  },
+  {
+    "accepted": 68,
+    "contradiction": null,
+    "correct": 46,
+    "coverage": 0.4533333333333333,
+    "retention": 0.5074626865671642,
+    "risk": 0.3235294117647059,
+    "support": 0.4,
+    "system": "C"
+  },
+  {
+    "accepted": 67,
+    "contradiction": null,
+    "correct": 45,
+    "coverage": 0.44666666666666666,
+    "retention": 0.5,
+    "risk": 0.3283582089552239,
+    "support": 0.5,
+    "system": "C"
+  },
+  {
+    "accepted": 66,
+    "contradiction": null,
+    "correct": 45,
+    "coverage": 0.44,
+    "retention": 0.4925373134328358,
+    "risk": 0.3181818181818182,
+    "support": 0.6,
+    "system": "C"
+  },
+  {
+    "accepted": 66,
+    "contradiction": null,
+    "correct": 45,
+    "coverage": 0.44,
+    "retention": 0.4925373134328358,
+    "risk": 0.3181818181818182,
+    "support": 0.7,
+    "system": "C"
+  },
+  {
+    "accepted": 64,
+    "contradiction": null,
+    "correct": 44,
+    "coverage": 0.4266666666666667,
+    "retention": 0.47761194029850745,
+    "risk": 0.3125,
+    "support": 0.8,
+    "system": "C"
+  },
+  {
+    "accepted": 63,
+    "contradiction": null,
+    "correct": 43,
+    "coverage": 0.42,
+    "retention": 0.4701492537313433,
+    "risk": 0.31746031746031744,
+    "support": 0.9,
+    "system": "C"
+  },
+  {
+    "accepted": 61,
+    "contradiction": null,
+    "correct": 41,
+    "coverage": 0.4066666666666667,
+    "retention": 0.4552238805970149,
+    "risk": 0.32786885245901637,
+    "support": 0.95,
+    "system": "C"
+  },
+  {
+    "accepted": 43,
+    "contradiction": null,
+    "correct": 29,
+    "coverage": 0.2866666666666667,
+    "retention": 0.3208955223880597,
+    "risk": 0.32558139534883723,
+    "support": 0.99,
+    "system": "C"
+  },
+  {
+    "accepted": 0,
+    "contradiction": null,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "C"
+  },
+  {
+    "accepted": 49,
+    "contradiction": 0.05,
+    "correct": 27,
+    "coverage": 0.32666666666666666,
+    "retention": 0.3656716417910448,
+    "risk": 0.4489795918367347,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 56,
+    "contradiction": 0.1,
+    "correct": 32,
+    "coverage": 0.37333333333333335,
+    "retention": 0.417910447761194,
+    "risk": 0.42857142857142855,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 62,
+    "contradiction": 0.2,
+    "correct": 38,
+    "coverage": 0.41333333333333333,
+    "retention": 0.4626865671641791,
+    "risk": 0.3870967741935484,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 64,
+    "contradiction": 0.3,
+    "correct": 39,
+    "coverage": 0.4266666666666667,
+    "retention": 0.47761194029850745,
+    "risk": 0.390625,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 66,
+    "contradiction": 0.4,
+    "correct": 41,
+    "coverage": 0.44,
+    "retention": 0.4925373134328358,
+    "risk": 0.3787878787878788,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 67,
+    "contradiction": 0.5,
+    "correct": 41,
+    "coverage": 0.44666666666666666,
+    "retention": 0.5,
+    "risk": 0.3880597014925373,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 68,
+    "contradiction": 0.6,
+    "correct": 42,
+    "coverage": 0.4533333333333333,
+    "retention": 0.5074626865671642,
+    "risk": 0.38235294117647056,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 70,
+    "contradiction": 0.7,
+    "correct": 44,
+    "coverage": 0.4666666666666667,
+    "retention": 0.5223880597014925,
+    "risk": 0.37142857142857144,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 73,
+    "contradiction": 0.8,
+    "correct": 44,
+    "coverage": 0.4866666666666667,
+    "retention": 0.5447761194029851,
+    "risk": 0.3972602739726027,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 78,
+    "contradiction": 0.9,
+    "correct": 46,
+    "coverage": 0.52,
+    "retention": 0.582089552238806,
+    "risk": 0.41025641025641024,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 81,
+    "contradiction": 0.95,
+    "correct": 46,
+    "coverage": 0.54,
+    "retention": 0.6044776119402985,
+    "risk": 0.43209876543209874,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 94,
+    "contradiction": 0.99,
+    "correct": 56,
+    "coverage": 0.6266666666666667,
+    "retention": 0.7014925373134329,
+    "risk": 0.40425531914893614,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 123,
+    "contradiction": 1.0,
+    "correct": 75,
+    "coverage": 0.82,
+    "retention": 0.917910447761194,
+    "risk": 0.3902439024390244,
+    "support": 0.0,
+    "system": "D"
+  },
+  {
+    "accepted": 29,
+    "contradiction": 0.05,
+    "correct": 19,
+    "coverage": 0.19333333333333333,
+    "retention": 0.21641791044776118,
+    "risk": 0.3448275862068966,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.1,
+    "correct": 22,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.3333333333333333,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 37,
+    "contradiction": 0.2,
+    "correct": 26,
+    "coverage": 0.24666666666666667,
+    "retention": 0.27611940298507465,
+    "risk": 0.2972972972972973,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 38,
+    "contradiction": 0.3,
+    "correct": 27,
+    "coverage": 0.25333333333333335,
+    "retention": 0.2835820895522388,
+    "risk": 0.2894736842105263,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 40,
+    "contradiction": 0.4,
+    "correct": 29,
+    "coverage": 0.26666666666666666,
+    "retention": 0.29850746268656714,
+    "risk": 0.275,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 40,
+    "contradiction": 0.5,
+    "correct": 29,
+    "coverage": 0.26666666666666666,
+    "retention": 0.29850746268656714,
+    "risk": 0.275,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 41,
+    "contradiction": 0.6,
+    "correct": 30,
+    "coverage": 0.2733333333333333,
+    "retention": 0.30597014925373134,
+    "risk": 0.2682926829268293,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 41,
+    "contradiction": 0.7,
+    "correct": 30,
+    "coverage": 0.2733333333333333,
+    "retention": 0.30597014925373134,
+    "risk": 0.2682926829268293,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 42,
+    "contradiction": 0.8,
+    "correct": 30,
+    "coverage": 0.28,
+    "retention": 0.31343283582089554,
+    "risk": 0.2857142857142857,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 45,
+    "contradiction": 0.9,
+    "correct": 31,
+    "coverage": 0.3,
+    "retention": 0.3358208955223881,
+    "risk": 0.3111111111111111,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 46,
+    "contradiction": 0.95,
+    "correct": 31,
+    "coverage": 0.30666666666666664,
+    "retention": 0.34328358208955223,
+    "risk": 0.32608695652173914,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 54,
+    "contradiction": 0.99,
+    "correct": 37,
+    "coverage": 0.36,
+    "retention": 0.40298507462686567,
+    "risk": 0.3148148148148148,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 79,
+    "contradiction": 1.0,
+    "correct": 53,
+    "coverage": 0.5266666666666666,
+    "retention": 0.5895522388059702,
+    "risk": 0.3291139240506329,
+    "support": 0.1,
+    "system": "D"
+  },
+  {
+    "accepted": 29,
+    "contradiction": 0.05,
+    "correct": 19,
+    "coverage": 0.19333333333333333,
+    "retention": 0.21641791044776118,
+    "risk": 0.3448275862068966,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.1,
+    "correct": 22,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.3333333333333333,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.2,
+    "correct": 25,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.3055555555555556,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 37,
+    "contradiction": 0.3,
+    "correct": 26,
+    "coverage": 0.24666666666666667,
+    "retention": 0.27611940298507465,
+    "risk": 0.2972972972972973,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 38,
+    "contradiction": 0.4,
+    "correct": 27,
+    "coverage": 0.25333333333333335,
+    "retention": 0.2835820895522388,
+    "risk": 0.2894736842105263,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 38,
+    "contradiction": 0.5,
+    "correct": 27,
+    "coverage": 0.25333333333333335,
+    "retention": 0.2835820895522388,
+    "risk": 0.2894736842105263,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 39,
+    "contradiction": 0.6,
+    "correct": 28,
+    "coverage": 0.26,
+    "retention": 0.291044776119403,
+    "risk": 0.28205128205128205,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 39,
+    "contradiction": 0.7,
+    "correct": 28,
+    "coverage": 0.26,
+    "retention": 0.291044776119403,
+    "risk": 0.28205128205128205,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 39,
+    "contradiction": 0.8,
+    "correct": 28,
+    "coverage": 0.26,
+    "retention": 0.291044776119403,
+    "risk": 0.28205128205128205,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 41,
+    "contradiction": 0.9,
+    "correct": 28,
+    "coverage": 0.2733333333333333,
+    "retention": 0.30597014925373134,
+    "risk": 0.3170731707317073,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 42,
+    "contradiction": 0.95,
+    "correct": 28,
+    "coverage": 0.28,
+    "retention": 0.31343283582089554,
+    "risk": 0.3333333333333333,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 50,
+    "contradiction": 0.99,
+    "correct": 34,
+    "coverage": 0.3333333333333333,
+    "retention": 0.373134328358209,
+    "risk": 0.32,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 72,
+    "contradiction": 1.0,
+    "correct": 48,
+    "coverage": 0.48,
+    "retention": 0.5373134328358209,
+    "risk": 0.3333333333333333,
+    "support": 0.2,
+    "system": "D"
+  },
+  {
+    "accepted": 28,
+    "contradiction": 0.05,
+    "correct": 19,
+    "coverage": 0.18666666666666668,
+    "retention": 0.208955223880597,
+    "risk": 0.32142857142857145,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.1,
+    "correct": 22,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.3125,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.2,
+    "correct": 25,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2857142857142857,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.3,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 37,
+    "contradiction": 0.4,
+    "correct": 27,
+    "coverage": 0.24666666666666667,
+    "retention": 0.27611940298507465,
+    "risk": 0.2702702702702703,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 37,
+    "contradiction": 0.5,
+    "correct": 27,
+    "coverage": 0.24666666666666667,
+    "retention": 0.27611940298507465,
+    "risk": 0.2702702702702703,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 38,
+    "contradiction": 0.6,
+    "correct": 28,
+    "coverage": 0.25333333333333335,
+    "retention": 0.2835820895522388,
+    "risk": 0.2631578947368421,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 38,
+    "contradiction": 0.7,
+    "correct": 28,
+    "coverage": 0.25333333333333335,
+    "retention": 0.2835820895522388,
+    "risk": 0.2631578947368421,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 38,
+    "contradiction": 0.8,
+    "correct": 28,
+    "coverage": 0.25333333333333335,
+    "retention": 0.2835820895522388,
+    "risk": 0.2631578947368421,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 40,
+    "contradiction": 0.9,
+    "correct": 28,
+    "coverage": 0.26666666666666666,
+    "retention": 0.29850746268656714,
+    "risk": 0.3,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 41,
+    "contradiction": 0.95,
+    "correct": 28,
+    "coverage": 0.2733333333333333,
+    "retention": 0.30597014925373134,
+    "risk": 0.3170731707317073,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 47,
+    "contradiction": 0.99,
+    "correct": 33,
+    "coverage": 0.31333333333333335,
+    "retention": 0.35074626865671643,
+    "risk": 0.2978723404255319,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 69,
+    "contradiction": 1.0,
+    "correct": 47,
+    "coverage": 0.46,
+    "retention": 0.5149253731343284,
+    "risk": 0.3188405797101449,
+    "support": 0.3,
+    "system": "D"
+  },
+  {
+    "accepted": 28,
+    "contradiction": 0.05,
+    "correct": 19,
+    "coverage": 0.18666666666666668,
+    "retention": 0.208955223880597,
+    "risk": 0.32142857142857145,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.1,
+    "correct": 22,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.3125,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.2,
+    "correct": 25,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2857142857142857,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.3,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.4,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.5,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 37,
+    "contradiction": 0.6,
+    "correct": 27,
+    "coverage": 0.24666666666666667,
+    "retention": 0.27611940298507465,
+    "risk": 0.2702702702702703,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 37,
+    "contradiction": 0.7,
+    "correct": 27,
+    "coverage": 0.24666666666666667,
+    "retention": 0.27611940298507465,
+    "risk": 0.2702702702702703,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 37,
+    "contradiction": 0.8,
+    "correct": 27,
+    "coverage": 0.24666666666666667,
+    "retention": 0.27611940298507465,
+    "risk": 0.2702702702702703,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 39,
+    "contradiction": 0.9,
+    "correct": 27,
+    "coverage": 0.26,
+    "retention": 0.291044776119403,
+    "risk": 0.3076923076923077,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 40,
+    "contradiction": 0.95,
+    "correct": 27,
+    "coverage": 0.26666666666666666,
+    "retention": 0.29850746268656714,
+    "risk": 0.325,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 46,
+    "contradiction": 0.99,
+    "correct": 32,
+    "coverage": 0.30666666666666664,
+    "retention": 0.34328358208955223,
+    "risk": 0.30434782608695654,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 68,
+    "contradiction": 1.0,
+    "correct": 46,
+    "coverage": 0.4533333333333333,
+    "retention": 0.5074626865671642,
+    "risk": 0.3235294117647059,
+    "support": 0.4,
+    "system": "D"
+  },
+  {
+    "accepted": 28,
+    "contradiction": 0.05,
+    "correct": 19,
+    "coverage": 0.18666666666666668,
+    "retention": 0.208955223880597,
+    "risk": 0.32142857142857145,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.1,
+    "correct": 22,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.3125,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.2,
+    "correct": 25,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2857142857142857,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.3,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.4,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.5,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.6,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.7,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.8,
+    "correct": 26,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.2777777777777778,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 38,
+    "contradiction": 0.9,
+    "correct": 26,
+    "coverage": 0.25333333333333335,
+    "retention": 0.2835820895522388,
+    "risk": 0.3157894736842105,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 39,
+    "contradiction": 0.95,
+    "correct": 26,
+    "coverage": 0.26,
+    "retention": 0.291044776119403,
+    "risk": 0.3333333333333333,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 45,
+    "contradiction": 0.99,
+    "correct": 31,
+    "coverage": 0.3,
+    "retention": 0.3358208955223881,
+    "risk": 0.3111111111111111,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 67,
+    "contradiction": 1.0,
+    "correct": 45,
+    "coverage": 0.44666666666666666,
+    "retention": 0.5,
+    "risk": 0.3283582089552239,
+    "support": 0.5,
+    "system": "D"
+  },
+  {
+    "accepted": 28,
+    "contradiction": 0.05,
+    "correct": 19,
+    "coverage": 0.18666666666666668,
+    "retention": 0.208955223880597,
+    "risk": 0.32142857142857145,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 31,
+    "contradiction": 0.1,
+    "correct": 22,
+    "coverage": 0.20666666666666667,
+    "retention": 0.23134328358208955,
+    "risk": 0.2903225806451613,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 34,
+    "contradiction": 0.2,
+    "correct": 25,
+    "coverage": 0.22666666666666666,
+    "retention": 0.2537313432835821,
+    "risk": 0.2647058823529412,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.3,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.4,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.5,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.6,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.7,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.8,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 37,
+    "contradiction": 0.9,
+    "correct": 26,
+    "coverage": 0.24666666666666667,
+    "retention": 0.27611940298507465,
+    "risk": 0.2972972972972973,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 38,
+    "contradiction": 0.95,
+    "correct": 26,
+    "coverage": 0.25333333333333335,
+    "retention": 0.2835820895522388,
+    "risk": 0.3157894736842105,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 44,
+    "contradiction": 0.99,
+    "correct": 31,
+    "coverage": 0.29333333333333333,
+    "retention": 0.3283582089552239,
+    "risk": 0.29545454545454547,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 66,
+    "contradiction": 1.0,
+    "correct": 45,
+    "coverage": 0.44,
+    "retention": 0.4925373134328358,
+    "risk": 0.3181818181818182,
+    "support": 0.6,
+    "system": "D"
+  },
+  {
+    "accepted": 28,
+    "contradiction": 0.05,
+    "correct": 19,
+    "coverage": 0.18666666666666668,
+    "retention": 0.208955223880597,
+    "risk": 0.32142857142857145,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 31,
+    "contradiction": 0.1,
+    "correct": 22,
+    "coverage": 0.20666666666666667,
+    "retention": 0.23134328358208955,
+    "risk": 0.2903225806451613,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 34,
+    "contradiction": 0.2,
+    "correct": 25,
+    "coverage": 0.22666666666666666,
+    "retention": 0.2537313432835821,
+    "risk": 0.2647058823529412,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.3,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.4,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.5,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.6,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.7,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.8,
+    "correct": 26,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2571428571428571,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 37,
+    "contradiction": 0.9,
+    "correct": 26,
+    "coverage": 0.24666666666666667,
+    "retention": 0.27611940298507465,
+    "risk": 0.2972972972972973,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 38,
+    "contradiction": 0.95,
+    "correct": 26,
+    "coverage": 0.25333333333333335,
+    "retention": 0.2835820895522388,
+    "risk": 0.3157894736842105,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 44,
+    "contradiction": 0.99,
+    "correct": 31,
+    "coverage": 0.29333333333333333,
+    "retention": 0.3283582089552239,
+    "risk": 0.29545454545454547,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 66,
+    "contradiction": 1.0,
+    "correct": 45,
+    "coverage": 0.44,
+    "retention": 0.4925373134328358,
+    "risk": 0.3181818181818182,
+    "support": 0.7,
+    "system": "D"
+  },
+  {
+    "accepted": 26,
+    "contradiction": 0.05,
+    "correct": 18,
+    "coverage": 0.17333333333333334,
+    "retention": 0.19402985074626866,
+    "risk": 0.3076923076923077,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 29,
+    "contradiction": 0.1,
+    "correct": 21,
+    "coverage": 0.19333333333333333,
+    "retention": 0.21641791044776118,
+    "risk": 0.27586206896551724,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.2,
+    "correct": 24,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.25,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.3,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.4,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.5,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.6,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.7,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.8,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.9,
+    "correct": 25,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2857142857142857,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.95,
+    "correct": 25,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.3055555555555556,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 42,
+    "contradiction": 0.99,
+    "correct": 30,
+    "coverage": 0.28,
+    "retention": 0.31343283582089554,
+    "risk": 0.2857142857142857,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 64,
+    "contradiction": 1.0,
+    "correct": 44,
+    "coverage": 0.4266666666666667,
+    "retention": 0.47761194029850745,
+    "risk": 0.3125,
+    "support": 0.8,
+    "system": "D"
+  },
+  {
+    "accepted": 26,
+    "contradiction": 0.05,
+    "correct": 18,
+    "coverage": 0.17333333333333334,
+    "retention": 0.19402985074626866,
+    "risk": 0.3076923076923077,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 29,
+    "contradiction": 0.1,
+    "correct": 21,
+    "coverage": 0.19333333333333333,
+    "retention": 0.21641791044776118,
+    "risk": 0.27586206896551724,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.2,
+    "correct": 24,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.25,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.3,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.4,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.5,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.6,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.7,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 33,
+    "contradiction": 0.8,
+    "correct": 25,
+    "coverage": 0.22,
+    "retention": 0.2462686567164179,
+    "risk": 0.24242424242424243,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.9,
+    "correct": 25,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.2857142857142857,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 36,
+    "contradiction": 0.95,
+    "correct": 25,
+    "coverage": 0.24,
+    "retention": 0.26865671641791045,
+    "risk": 0.3055555555555556,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 42,
+    "contradiction": 0.99,
+    "correct": 30,
+    "coverage": 0.28,
+    "retention": 0.31343283582089554,
+    "risk": 0.2857142857142857,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 63,
+    "contradiction": 1.0,
+    "correct": 43,
+    "coverage": 0.42,
+    "retention": 0.4701492537313433,
+    "risk": 0.31746031746031744,
+    "support": 0.9,
+    "system": "D"
+  },
+  {
+    "accepted": 26,
+    "contradiction": 0.05,
+    "correct": 18,
+    "coverage": 0.17333333333333334,
+    "retention": 0.19402985074626866,
+    "risk": 0.3076923076923077,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 28,
+    "contradiction": 0.1,
+    "correct": 20,
+    "coverage": 0.18666666666666668,
+    "retention": 0.208955223880597,
+    "risk": 0.2857142857142857,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 31,
+    "contradiction": 0.2,
+    "correct": 23,
+    "coverage": 0.20666666666666667,
+    "retention": 0.23134328358208955,
+    "risk": 0.25806451612903225,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.3,
+    "correct": 24,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.25,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.4,
+    "correct": 24,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.25,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.5,
+    "correct": 24,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.25,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.6,
+    "correct": 24,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.25,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.7,
+    "correct": 24,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.25,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 32,
+    "contradiction": 0.8,
+    "correct": 24,
+    "coverage": 0.21333333333333335,
+    "retention": 0.23880597014925373,
+    "risk": 0.25,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 34,
+    "contradiction": 0.9,
+    "correct": 24,
+    "coverage": 0.22666666666666666,
+    "retention": 0.2537313432835821,
+    "risk": 0.29411764705882354,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 35,
+    "contradiction": 0.95,
+    "correct": 24,
+    "coverage": 0.23333333333333334,
+    "retention": 0.26119402985074625,
+    "risk": 0.3142857142857143,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 40,
+    "contradiction": 0.99,
+    "correct": 28,
+    "coverage": 0.26666666666666666,
+    "retention": 0.29850746268656714,
+    "risk": 0.3,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 61,
+    "contradiction": 1.0,
+    "correct": 41,
+    "coverage": 0.4066666666666667,
+    "retention": 0.4552238805970149,
+    "risk": 0.32786885245901637,
+    "support": 0.95,
+    "system": "D"
+  },
+  {
+    "accepted": 19,
+    "contradiction": 0.05,
+    "correct": 14,
+    "coverage": 0.12666666666666668,
+    "retention": 0.1417910447761194,
+    "risk": 0.2631578947368421,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 19,
+    "contradiction": 0.1,
+    "correct": 14,
+    "coverage": 0.12666666666666668,
+    "retention": 0.1417910447761194,
+    "risk": 0.2631578947368421,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 22,
+    "contradiction": 0.2,
+    "correct": 17,
+    "coverage": 0.14666666666666667,
+    "retention": 0.16417910447761194,
+    "risk": 0.22727272727272727,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 22,
+    "contradiction": 0.3,
+    "correct": 17,
+    "coverage": 0.14666666666666667,
+    "retention": 0.16417910447761194,
+    "risk": 0.22727272727272727,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 22,
+    "contradiction": 0.4,
+    "correct": 17,
+    "coverage": 0.14666666666666667,
+    "retention": 0.16417910447761194,
+    "risk": 0.22727272727272727,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 22,
+    "contradiction": 0.5,
+    "correct": 17,
+    "coverage": 0.14666666666666667,
+    "retention": 0.16417910447761194,
+    "risk": 0.22727272727272727,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 22,
+    "contradiction": 0.6,
+    "correct": 17,
+    "coverage": 0.14666666666666667,
+    "retention": 0.16417910447761194,
+    "risk": 0.22727272727272727,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 22,
+    "contradiction": 0.7,
+    "correct": 17,
+    "coverage": 0.14666666666666667,
+    "retention": 0.16417910447761194,
+    "risk": 0.22727272727272727,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 22,
+    "contradiction": 0.8,
+    "correct": 17,
+    "coverage": 0.14666666666666667,
+    "retention": 0.16417910447761194,
+    "risk": 0.22727272727272727,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 23,
+    "contradiction": 0.9,
+    "correct": 17,
+    "coverage": 0.15333333333333332,
+    "retention": 0.17164179104477612,
+    "risk": 0.2608695652173913,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 24,
+    "contradiction": 0.95,
+    "correct": 17,
+    "coverage": 0.16,
+    "retention": 0.1791044776119403,
+    "risk": 0.2916666666666667,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 27,
+    "contradiction": 0.99,
+    "correct": 19,
+    "coverage": 0.18,
+    "retention": 0.20149253731343283,
+    "risk": 0.2962962962962963,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 43,
+    "contradiction": 1.0,
+    "correct": 29,
+    "coverage": 0.2866666666666667,
+    "retention": 0.3208955223880597,
+    "risk": 0.32558139534883723,
+    "support": 0.99,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.05,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.1,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.2,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.3,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.4,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.5,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.6,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.7,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.8,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.9,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.95,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 0.99,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  },
+  {
+    "accepted": 0,
+    "contradiction": 1.0,
+    "correct": 0,
+    "coverage": 0.0,
+    "retention": 0.0,
+    "risk": null,
+    "support": 1.0,
+    "system": "D"
+  }
+]

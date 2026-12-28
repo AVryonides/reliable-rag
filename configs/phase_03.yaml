@@ -1,0 +1,21 @@
+manifest_version: 3
+seed: 42
+fact_dev_size: 10
+prompt_version: phase03-v2
+nli:
+  model: cross-encoder/nli-deberta-v3-small
+  revision: fa2804872c3b4bd748f38c0185cc85775361e735
+  device: cpu
+  threads: 4
+  batch_size: 4
+  max_tokens: 512
+thresholds:
+  support: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99, 1.0]
+  contradiction: [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99, 1.0]
+  objective: strict_alias_exact_match
+  max_selective_risk: 0.20
+  minimum_retention: 0.50
+  target_order: [highest_coverage, lowest_risk, lowest_support, highest_contradiction]
+  fallback_order: [lowest_risk, highest_coverage, lowest_support, highest_contradiction]
+annotation:
+  per_dataset_condition: 3

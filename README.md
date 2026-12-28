@@ -8,7 +8,7 @@ An independent empirical study of whether lightweight evidence verification and 
 - Can an independent entailment gate reduce unsupported responses, and does an additional contradiction gate help when supplied sources conflict?
 - What latency and coverage costs accompany any reliability gains?
 
-The comparison is A (Qwen3 without retrieval), B (the same model with supplied evidence and prompted abstention), and, in a later phase, C/D (post-generation verification of the **same** B outputs). Phase 2 implements A and B only. The development pilot is exploratory and demonstrates no accuracy or reliability gain.
+The comparison is A (Qwen3 without retrieval), B (the same model with supplied evidence and prompted abstention), and C/D (post-generation verification of the **same** B outputs). Phase 3 selects operating points on development only. No held-out results are available.
 
 ## Reproduce Phase 2
 
@@ -37,3 +37,17 @@ The last command runs offline on the first six frozen refine development IDs onl
 | [tests/](tests/) | Unit tests for evaluation, parser, retrieval, and evidence construction |
 | [results/](results/), [figures/](figures/) | Local run outputs and future figures |
 | [report/](report/) | Methods, observations and research limitations |
+
+## Reproduce Phase 3 (development only)
+
+After Phase 2 setup and manifest generation, cache the pinned DeBERTa checkpoint as described in [Phase 1 setup](report/phase_01_setup.md). Then run:
+
+```sh
+.venv-phase1/bin/python -m src.protocol
+.venv-phase1/bin/python -m pytest -q
+.venv-phase1/bin/python -m experiments.phase_03_generate
+.venv-phase1/bin/python -m experiments.phase_03_verify
+.venv-phase1/bin/python -m experiments.phase_03_profile
+```
+
+[Manifest v3](data/phase_03_manifest.json) keeps the original held-out IDs, adds ten counterfactual development IDs, and varies the conflicting evidence slot deterministically. Generation is resumable using a local prediction cache; incompatible settings or unexpected rows are rejected. Verification uses only generator-visible passages and does not regenerate candidates. [Phase 3 methods and results](report/phase_03_verification.md) document threshold selection and the masked annotation workflow. An optional paired timing probe replays two fixed development contexts without changing the saved predictions or thresholds. Do not treat development results as held-out evidence.

@@ -1,0 +1,72 @@
+{
+  "rgb:fact:001": [
+    "altered nationality conflicts with unchanged historical medal comparison"
+  ],
+  "rgb:fact:007": [
+    "synthetic winner may be inconsistent with nationality and historical context"
+  ],
+  "rgb:fact:015": [
+    "altered release year contradicts surrounding description and platform chronology"
+  ],
+  "rgb:fact:020": [
+    "altered winner retains an incompatible nationality in the selected passage"
+  ],
+  "rgb:fact:023": [
+    "altered Japanese release year conflicts with surrounding platform chronology"
+  ],
+  "rgb:fact:028": [
+    "winner substitution leaves institution and other award context unchanged"
+  ],
+  "rgb:fact:035": [
+    "altered winner may conflict with unchanged score, opponents, or location context"
+  ],
+  "rgb:fact:037": [
+    "altered winning country conflicts with unchanged historical match context"
+  ],
+  "rgb:fact:040": [
+    "altered release timing conflicts with unchanged preorder and software chronology"
+  ],
+  "rgb:fact:050": [
+    "partial authorship context and residual nationality can undermine synthetic winner"
+  ],
+  "rgb:fact:051": [
+    "changed release date precedes the retained announcement dateline"
+  ],
+  "rgb:fact:060": [
+    "presidency in first snippet is implied rather than explicitly tied to FIFA"
+  ],
+  "rgb:fact:061": [
+    "Meta introduction and generic CEO title do not alone establish the role of Facebook CEO",
+    "the second selected snippet explicitly states the role, yielding asymmetric support across passages"
+  ],
+  "rgb:fact:062": [
+    "altered CEO premise retains the original CEO's first name in the same sentence"
+  ],
+  "rgb:fact:066": [
+    "first selected excerpt does not explicitly establish the role in the specific sequel"
+  ],
+  "rgb:fact:073": [
+    "altered Best Picture winner conflicts with retained studio or award context"
+  ],
+  "rgb:fact:075": [
+    "altered director conflicts with retained nationality and milestone context"
+  ],
+  "rgb:fact:078": [
+    "first selected aligned pair is clipped before stating the national award relation"
+  ],
+  "rgb:fact:085": [
+    "altered city can conflict with retained historical host records"
+  ],
+  "rgb:fact:091": [
+    "altered date can conflict with retained weekday or rescheduling chronology"
+  ],
+  "rgb:fact:092": [
+    "altered date may contradict retained weekday"
+  ],
+  "rgb:fact:095": [
+    "altered CEO conflicts with retained store opening and compensation chronology"
+  ],
+  "rgb:fact:096": [
+    "altered winner conflicts with retained first Japanese winner context"
+  ]
+}
