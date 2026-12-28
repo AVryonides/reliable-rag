@@ -1,0 +1,20 @@
+seed: 42
+dataset_revision: 65ec39e40e7dc9abb50e9bf1b4f32be3f6f16615
+dataset_sha256:
+  refine: 1be6ec4b85364b5590c7683ed4df8d47535ae21bc021bbcd3f44a71579f64bcb
+  fact: 92f4b2330ee407f74fbd923197028ef5140cfbc1f4b4092efec2d4d10ae6c9e5
+splits:
+  refine_dev: 30
+  refine_test: 100
+  fact_test: 50
+retrieval:
+  top_k: 3
+  k1: 1.5
+  b: 0.75
+model: mlx-community/Qwen3-4B-Instruct-2507-4bit
+model_revision: 50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b
+generation:
+  temperature: 0
+  max_prompt_tokens: 3072
+  max_tokens: 128
+pilot_questions: 6

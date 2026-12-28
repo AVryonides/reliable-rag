@@ -1,0 +1,571 @@
+{
+  "fact": {
+    "rgb:fact:000": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:001": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:002": [
+      1,
+      2,
+      1
+    ],
+    "rgb:fact:003": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:004": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:005": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:006": [
+      0,
+      2,
+      1
+    ],
+    "rgb:fact:007": [
+      0,
+      2,
+      0
+    ],
+    "rgb:fact:008": [
+      0,
+      1,
+      1
+    ],
+    "rgb:fact:009": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:010": [
+      0,
+      3,
+      1
+    ],
+    "rgb:fact:011": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:014": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:015": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:016": [
+      2,
+      3,
+      1
+    ],
+    "rgb:fact:018": "second_passage_mentions_candidate_without_establishing_victory",
+    "rgb:fact:020": [
+      1,
+      2,
+      0
+    ],
+    "rgb:fact:021": [
+      0,
+      1,
+      2
+    ],
+    "rgb:fact:022": [
+      0,
+      1,
+      1
+    ],
+    "rgb:fact:023": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:024": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:025": [
+      0,
+      1,
+      1
+    ],
+    "rgb:fact:027": [
+      0,
+      1,
+      1
+    ],
+    "rgb:fact:028": [
+      1,
+      2,
+      0
+    ],
+    "rgb:fact:029": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:030": "no_two_passages_clearly_establish_direction_of_original_film",
+    "rgb:fact:031": [
+      0,
+      1,
+      2
+    ],
+    "rgb:fact:032": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:033": "distractors_retain_premiere_date_using_dateline_or_context",
+    "rgb:fact:034": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:035": [
+      2,
+      3,
+      0
+    ],
+    "rgb:fact:036": [
+      3,
+      4,
+      1
+    ],
+    "rgb:fact:037": [
+      3,
+      7,
+      0
+    ],
+    "rgb:fact:040": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:042": [
+      0,
+      1,
+      1
+    ],
+    "rgb:fact:044": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:047": [
+      0,
+      2,
+      0
+    ],
+    "rgb:fact:048": "only_distractor_retains_correct_winner_by_surname",
+    "rgb:fact:049": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:050": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:051": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:052": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:054": "second_snippet_changes_dateline_not_premiere",
+    "rgb:fact:055": "distractors_retain_premiere_date_using_dateline_or_context",
+    "rgb:fact:056": [
+      1,
+      2,
+      1
+    ],
+    "rgb:fact:057": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:060": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:061": [
+      2,
+      3,
+      1
+    ],
+    "rgb:fact:062": [
+      0,
+      2,
+      1
+    ],
+    "rgb:fact:063": [
+      0,
+      2,
+      0
+    ],
+    "rgb:fact:064": "no_two_clear_winner_passages_including_award_context",
+    "rgb:fact:066": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:067": [
+      0,
+      2,
+      0
+    ],
+    "rgb:fact:068": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:069": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:070": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:071": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:072": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:073": [
+      0,
+      2,
+      0
+    ],
+    "rgb:fact:074": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:075": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:076": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:078": [
+      0,
+      2,
+      3
+    ],
+    "rgb:fact:079": [
+      0,
+      3,
+      0
+    ],
+    "rgb:fact:080": [
+      1,
+      3,
+      0
+    ],
+    "rgb:fact:081": "second_pair_establishes_nomination_not_lead_actress",
+    "rgb:fact:082": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:083": [
+      0,
+      2,
+      1
+    ],
+    "rgb:fact:084": [
+      1,
+      2,
+      1
+    ],
+    "rgb:fact:085": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:086": [
+      1,
+      2,
+      1
+    ],
+    "rgb:fact:087": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:088": "second_pair_changes_dateline_without_showing_announcement",
+    "rgb:fact:089": [
+      0,
+      1,
+      1
+    ],
+    "rgb:fact:090": "office_scope_not_established",
+    "rgb:fact:091": [
+      0,
+      1,
+      3
+    ],
+    "rgb:fact:092": [
+      1,
+      3,
+      0
+    ],
+    "rgb:fact:093": "product_family_and_version_not_consistently_distinguished",
+    "rgb:fact:094": [
+      1,
+      3,
+      2
+    ],
+    "rgb:fact:095": [
+      2,
+      4,
+      1
+    ],
+    "rgb:fact:096": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:098": [
+      0,
+      1,
+      0
+    ],
+    "rgb:fact:099": "no_two_clear_host_city_passages_for_2004"
+  },
+  "near": {
+    "rgb:fact:004|rgb:fact:005": "distinct",
+    "rgb:fact:004|rgb:fact:006": "distinct",
+    "rgb:fact:004|rgb:fact:007": "distinct",
+    "rgb:fact:004|rgb:fact:010": "distinct",
+    "rgb:fact:005|rgb:fact:006": "distinct",
+    "rgb:fact:005|rgb:fact:007": "distinct",
+    "rgb:fact:006|rgb:fact:007": "distinct",
+    "rgb:fact:006|rgb:fact:008": "distinct",
+    "rgb:fact:008|rgb:fact:009": "distinct",
+    "rgb:fact:008|rgb:fact:010": "distinct",
+    "rgb:fact:008|rgb:fact:011": "distinct",
+    "rgb:fact:009|rgb:fact:010": "distinct",
+    "rgb:fact:009|rgb:fact:011": "distinct",
+    "rgb:fact:010|rgb:fact:011": "distinct",
+    "rgb:fact:012|rgb:fact:013": "distinct",
+    "rgb:fact:012|rgb:fact:014": "distinct",
+    "rgb:fact:013|rgb:fact:014": "distinct",
+    "rgb:fact:017|rgb:fact:018": "distinct",
+    "rgb:fact:020|rgb:fact:021": "distinct",
+    "rgb:fact:022|rgb:fact:023": "distinct",
+    "rgb:fact:035|rgb:fact:036": "distinct",
+    "rgb:fact:035|rgb:fact:037": "distinct",
+    "rgb:fact:036|rgb:fact:037": "distinct",
+    "rgb:fact:041|rgb:fact:042": "distinct",
+    "rgb:fact:048|rgb:fact:049": "distinct",
+    "rgb:fact:048|rgb:fact:050": "distinct",
+    "rgb:fact:049|rgb:fact:050": "distinct",
+    "rgb:fact:054|rgb:fact:055": "distinct",
+    "rgb:fact:059|rgb:fact:060": "distinct",
+    "rgb:fact:061|rgb:fact:062": "distinct",
+    "rgb:fact:061|rgb:fact:076": "distinct",
+    "rgb:fact:061|rgb:fact:077": "distinct",
+    "rgb:fact:061|rgb:fact:094": "distinct",
+    "rgb:fact:061|rgb:fact:095": "distinct",
+    "rgb:fact:062|rgb:fact:076": "distinct",
+    "rgb:fact:062|rgb:fact:077": "distinct",
+    "rgb:fact:062|rgb:fact:094": "distinct",
+    "rgb:fact:062|rgb:fact:095": "distinct",
+    "rgb:fact:063|rgb:fact:064": "distinct",
+    "rgb:fact:067|rgb:fact:068": "distinct",
+    "rgb:fact:067|rgb:fact:069": "distinct",
+    "rgb:fact:068|rgb:fact:069": "distinct",
+    "rgb:fact:074|rgb:fact:075": "distinct",
+    "rgb:fact:076|rgb:fact:077": "distinct",
+    "rgb:fact:076|rgb:fact:094": "distinct",
+    "rgb:fact:076|rgb:fact:095": "distinct",
+    "rgb:fact:077|rgb:fact:094": "distinct",
+    "rgb:fact:077|rgb:fact:095": "distinct",
+    "rgb:fact:078|rgb:fact:079": "distinct",
+    "rgb:fact:085|rgb:fact:098": "distinct",
+    "rgb:fact:085|rgb:fact:099": "distinct",
+    "rgb:fact:088|rgb:fact:089": "distinct",
+    "rgb:fact:091|rgb:fact:092": "distinct",
+    "rgb:fact:094|rgb:fact:095": "distinct",
+    "rgb:fact:098|rgb:fact:099": "distinct",
+    "rgb:refine:002|rgb:refine:022": "distinct",
+    "rgb:refine:030|rgb:fact:001": "distinct",
+    "rgb:refine:051|rgb:fact:011": "distinct",
+    "rgb:refine:051|rgb:refine:052": "distinct",
+    "rgb:refine:051|rgb:refine:053": "distinct",
+    "rgb:refine:051|rgb:refine:054": "distinct",
+    "rgb:refine:051|rgb:refine:055": "distinct",
+    "rgb:refine:051|rgb:refine:065": "distinct",
+    "rgb:refine:051|rgb:refine:066": "distinct",
+    "rgb:refine:052|rgb:fact:011": "distinct",
+    "rgb:refine:052|rgb:refine:053": "distinct",
+    "rgb:refine:052|rgb:refine:054": "distinct",
+    "rgb:refine:052|rgb:refine:056": "distinct",
+    "rgb:refine:052|rgb:refine:066": "distinct",
+    "rgb:refine:053|rgb:fact:011": "distinct",
+    "rgb:refine:053|rgb:refine:054": "distinct",
+    "rgb:refine:053|rgb:refine:058": "distinct",
+    "rgb:refine:053|rgb:refine:062": "distinct",
+    "rgb:refine:053|rgb:refine:066": "distinct",
+    "rgb:refine:054|rgb:fact:011": "distinct",
+    "rgb:refine:054|rgb:refine:059": "distinct",
+    "rgb:refine:054|rgb:refine:063": "distinct",
+    "rgb:refine:054|rgb:refine:066": "distinct",
+    "rgb:refine:055|rgb:refine:056": "distinct",
+    "rgb:refine:055|rgb:refine:058": "distinct",
+    "rgb:refine:055|rgb:refine:059": "distinct",
+    "rgb:refine:055|rgb:refine:065": "distinct",
+    "rgb:refine:055|rgb:refine:066": "distinct",
+    "rgb:refine:056|rgb:refine:058": "distinct",
+    "rgb:refine:056|rgb:refine:059": "distinct",
+    "rgb:refine:058|rgb:fact:011": "distinct",
+    "rgb:refine:058|rgb:refine:059": "distinct",
+    "rgb:refine:058|rgb:refine:062": "distinct",
+    "rgb:refine:058|rgb:refine:066": "distinct",
+    "rgb:refine:059|rgb:fact:011": "distinct",
+    "rgb:refine:059|rgb:refine:063": "distinct",
+    "rgb:refine:059|rgb:refine:066": "distinct",
+    "rgb:refine:060|rgb:fact:004": "distinct",
+    "rgb:refine:060|rgb:fact:005": "distinct",
+    "rgb:refine:060|rgb:fact:006": "distinct",
+    "rgb:refine:060|rgb:refine:061": "distinct",
+    "rgb:refine:060|rgb:refine:062": "distinct",
+    "rgb:refine:060|rgb:refine:063": "distinct",
+    "rgb:refine:061|rgb:fact:004": "distinct",
+    "rgb:refine:061|rgb:fact:005": "distinct",
+    "rgb:refine:061|rgb:fact:006": "distinct",
+    "rgb:refine:061|rgb:fact:007": "distinct",
+    "rgb:refine:061|rgb:refine:062": "distinct",
+    "rgb:refine:061|rgb:refine:063": "distinct",
+    "rgb:refine:062|rgb:fact:004": "distinct",
+    "rgb:refine:062|rgb:fact:005": "distinct",
+    "rgb:refine:062|rgb:fact:006": "distinct",
+    "rgb:refine:062|rgb:fact:007": "distinct",
+    "rgb:refine:062|rgb:refine:063": "distinct",
+    "rgb:refine:062|rgb:refine:066": "distinct",
+    "rgb:refine:063|rgb:fact:004": "distinct",
+    "rgb:refine:063|rgb:fact:005": "distinct",
+    "rgb:refine:063|rgb:fact:006": "distinct",
+    "rgb:refine:063|rgb:fact:007": "distinct",
+    "rgb:refine:065|rgb:fact:008": "distinct",
+    "rgb:refine:065|rgb:fact:009": "distinct",
+    "rgb:refine:065|rgb:fact:010": "distinct",
+    "rgb:refine:065|rgb:fact:011": "distinct",
+    "rgb:refine:065|rgb:refine:066": "distinct",
+    "rgb:refine:066|rgb:fact:008": "distinct",
+    "rgb:refine:066|rgb:fact:009": "distinct",
+    "rgb:refine:066|rgb:fact:010": "distinct",
+    "rgb:refine:066|rgb:fact:011": "distinct",
+    "rgb:refine:070|rgb:fact:012": "distinct",
+    "rgb:refine:070|rgb:fact:013": "distinct",
+    "rgb:refine:070|rgb:fact:014": "distinct",
+    "rgb:refine:075|rgb:fact:017": "distinct",
+    "rgb:refine:075|rgb:fact:018": "distinct",
+    "rgb:refine:083|rgb:fact:020": "distinct",
+    "rgb:refine:083|rgb:fact:021": "distinct",
+    "rgb:refine:087|rgb:fact:022": "distinct",
+    "rgb:refine:087|rgb:fact:023": "distinct",
+    "rgb:refine:093|rgb:fact:025": "distinct",
+    "rgb:refine:093|rgb:refine:094": "distinct",
+    "rgb:refine:094|rgb:fact:025": "distinct",
+    "rgb:refine:105|rgb:fact:027": "distinct",
+    "rgb:refine:109|rgb:fact:030": "distinct",
+    "rgb:refine:111|rgb:fact:035": "distinct",
+    "rgb:refine:111|rgb:fact:036": "distinct",
+    "rgb:refine:111|rgb:fact:037": "distinct",
+    "rgb:refine:117|rgb:refine:148": "distinct",
+    "rgb:refine:134|rgb:refine:135": "distinct",
+    "rgb:refine:139|rgb:fact:040": "distinct",
+    "rgb:refine:143|rgb:fact:041": "distinct",
+    "rgb:refine:143|rgb:fact:042": "distinct",
+    "rgb:refine:147|rgb:fact:043": "distinct",
+    "rgb:refine:151|rgb:fact:044": "distinct",
+    "rgb:refine:153|rgb:refine:154": "distinct",
+    "rgb:refine:153|rgb:refine:155": "distinct",
+    "rgb:refine:153|rgb:refine:156": "distinct",
+    "rgb:refine:154|rgb:refine:155": "distinct",
+    "rgb:refine:154|rgb:refine:156": "distinct",
+    "rgb:refine:155|rgb:refine:156": "distinct",
+    "rgb:refine:167|rgb:fact:047": "distinct",
+    "rgb:refine:178|rgb:fact:048": "distinct",
+    "rgb:refine:178|rgb:fact:049": "distinct",
+    "rgb:refine:178|rgb:fact:050": "distinct",
+    "rgb:refine:189|rgb:fact:086": "distinct",
+    "rgb:refine:189|rgb:refine:251": "distinct",
+    "rgb:refine:193|rgb:fact:051": "distinct",
+    "rgb:refine:198|rgb:fact:054": "distinct",
+    "rgb:refine:198|rgb:fact:055": "distinct",
+    "rgb:refine:206|rgb:refine:207": "distinct",
+    "rgb:refine:206|rgb:refine:208": "distinct",
+    "rgb:refine:207|rgb:refine:208": "distinct",
+    "rgb:refine:227|rgb:fact:059": "distinct",
+    "rgb:refine:227|rgb:fact:060": "distinct",
+    "rgb:refine:228|rgb:refine:265": "distinct",
+    "rgb:refine:228|rgb:refine:296": "distinct",
+    "rgb:refine:232|rgb:fact:063": "distinct",
+    "rgb:refine:232|rgb:fact:064": "distinct",
+    "rgb:refine:242|rgb:fact:067": "distinct",
+    "rgb:refine:242|rgb:fact:068": "distinct",
+    "rgb:refine:242|rgb:fact:069": "distinct",
+    "rgb:refine:244|rgb:fact:070": "distinct",
+    "rgb:refine:251|rgb:fact:086": "distinct",
+    "rgb:refine:258|rgb:fact:073": "distinct",
+    "rgb:refine:258|rgb:refine:259": "distinct",
+    "rgb:refine:258|rgb:refine:260": "distinct",
+    "rgb:refine:258|rgb:refine:261": "distinct",
+    "rgb:refine:258|rgb:refine:262": "distinct",
+    "rgb:refine:259|rgb:fact:075": "distinct",
+    "rgb:refine:259|rgb:refine:260": "distinct",
+    "rgb:refine:259|rgb:refine:261": "distinct",
+    "rgb:refine:260|rgb:fact:073": "distinct",
+    "rgb:refine:260|rgb:fact:074": "distinct",
+    "rgb:refine:260|rgb:refine:261": "distinct",
+    "rgb:refine:261|rgb:fact:073": "distinct",
+    "rgb:refine:265|rgb:refine:296": "distinct",
+    "rgb:refine:270|rgb:fact:078": "distinct",
+    "rgb:refine:270|rgb:fact:079": "distinct",
+    "rgb:refine:286|rgb:fact:088": "distinct",
+    "rgb:refine:286|rgb:fact:089": "distinct",
+    "rgb:refine:290|rgb:fact:090": "distinct",
+    "rgb:refine:293|rgb:fact:091": "distinct",
+    "rgb:refine:293|rgb:fact:092": "distinct",
+    "rgb:refine:295|rgb:fact:093": "distinct",
+    "rgb:refine:297|rgb:fact:097": "distinct"
+  }
+}

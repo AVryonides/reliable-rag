@@ -11,3 +11,6 @@ models/
 *.safetensors
 *.tmp
 *.log
+
+# Local model outputs can quote RGB evidence.
+results/*.local.json
