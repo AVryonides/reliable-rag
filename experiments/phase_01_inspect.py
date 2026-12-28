@@ -4,7 +4,7 @@ import json
 import math
 import re
 import unicodedata
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
@@ -38,11 +38,13 @@ def nonblank(value):
 def inspect(filename, evidence_fields):
     data = (RAW / filename).read_bytes()
     rows = [json.loads(line) for line in data.splitlines()]
-    fields = sorted(set().union(*(row.keys() for row in rows)))
-    query_ids = {}
+    fields = sorted({key for row in rows for key in row})
+    query_ids = defaultdict(list)
     for row in rows:
-        query_ids.setdefault(normalize(row["query"]), []).append(row["id"])
-    by_answer = [answer_groups(row["answer"]) for row in rows]
+        query_ids[normalize(row["query"])].append(row["id"])
+    answers = [row["answer"] for row in rows]
+    by_answer = [answer_groups(answer) for answer in answers]
+    list_answers = [answer for answer in answers if isinstance(answer, list)]
     print(filename, len(data), hashlib.sha256(data).hexdigest())
     print("Records:", len(rows))
     print("Field types:", {key: Counter(type(row[key]).__name__ if key in row else "missing"
@@ -58,16 +60,18 @@ def inspect(filename, evidence_fields):
     print("Group counts:", describe(map(len, by_answer)))
     print("Aliases per group:", describe(len(aliases) for groups in by_answer for aliases in groups))
     print("Nested vs string groups:", Counter(
-        type(group).__name__ for row in rows if isinstance(row["answer"], list)
-        for group in row["answer"]
+        type(group).__name__ for answer in list_answers for group in answer
     ))
-    print("Rows with string groups in a list:", sum(isinstance(row["answer"], list) and
-          any(isinstance(group, str) for group in row["answer"]) for row in rows))
+    print("Rows with string groups in a list:",
+          sum(any(isinstance(group, str) for group in answer) for answer in list_answers))
     for key in evidence_fields:
-        docs = [doc for row in rows for doc in row[key]]
-        print(key, "docs per row:", describe(len(row[key]) for row in rows),
-              "blank/non-string:", sum(not nonblank(doc) for doc in docs),
-              "words per doc:", describe(len(doc.split()) for doc in docs if nonblank(doc)))
+        passages_by_row = [row[key] for row in rows]
+        word_counts = [len(doc.split()) for passages in passages_by_row
+                       for doc in passages if nonblank(doc)]
+        docs_per_row = describe(map(len, passages_by_row))
+        print(key, "docs per row:", docs_per_row,
+              "blank/non-string:", sum(map(len, passages_by_row)) - len(word_counts),
+              "words per doc:", describe(word_counts))
     print("Rows with exact positive/negative overlap:",
           sum(bool(set(row["positive"]) & set(row["negative"])) for row in rows))
     print("Example:", {key: value for key, value in rows[0].items() if key not in evidence_fields})
