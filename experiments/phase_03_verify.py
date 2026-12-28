@@ -9,7 +9,7 @@ import statistics
 import time
 from collections import Counter
 
-from experiments.phase_03_generate import OUTPUT
+from experiments.phase_03_generate import OUTPUT, prediction_inputs
 from src.annotation import packets
 from src.dataset import MANIFEST, ROOT, config, load_rgb
 from src.evaluation import score, strict_tokens
@@ -86,13 +86,13 @@ def run():
     ids = development_ids(manifest, base)
     model_config = config()
     model_config["generation"]["prompt_version"] = settings["prompt_version"]
-    saved = json.loads(OUTPUT.read_text())
+    prediction_bytes = OUTPUT.read_bytes()
+    saved = json.loads(prediction_bytes)
     fingerprint = {"manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
                    "settings": model_config}
     if saved["fingerprint"] != fingerprint:
         raise ValueError("Prediction cache is stale")
-    expected = {f"{key}|{condition}": (key, condition, docs)
-                for key in ids for condition, docs in {"none": [], **manifest["evidence"][key]["contexts"]}.items()}
+    expected = prediction_inputs(manifest, ids)
     if set(expected) != set(saved["rows"]):
         raise ValueError("Development predictions are incomplete or include unexpected splits")
     source_rows, source_passages, _ = load_rgb(model_config)
@@ -162,7 +162,7 @@ def run():
     summary = {
         "manifest_sha256": fingerprint["manifest_sha256"],
         "threshold_config_sha256": hashlib.sha256(PHASE3_CONFIG.read_bytes()).hexdigest(),
-        "predictions_sha256": hashlib.sha256(OUTPUT.read_bytes()).hexdigest(),
+        "predictions_sha256": hashlib.sha256(prediction_bytes).hexdigest(),
         "labels": verifier.labels, "target": settings["thresholds"],
         "nli_settings": settings["nli"], "prompt_version": settings["prompt_version"],
         "baseline_A": by_condition["none"]["baseline"], "baseline_B": baseline,

@@ -39,15 +39,16 @@ def build_manifest(settings, rows, passages, sources):
         doc = sources[key]
         a, b, d = indices
         pairs, distractors, reason = fact_candidates(rows[key], doc, passages)
+        query = question_key(rows[key]["query"])
         if key in flags:
             rejected[key] = "flagged_on_preinference_review"
         elif (reason or a == b or a not in pairs or b not in pairs or d not in distractors
               or len({doc[field][i] for field in ("positive", "positive_wrong") for i in (a, b)}) != 4):
             rejected[key] = "failed_eligibility_recheck"
-        elif question_key(rows[key]["query"]) in occupied:
+        elif query in occupied:
             rejected[key] = "duplicate_of_frozen_split"
         else:
-            occupied.add(question_key(rows[key]["query"]))
+            occupied.add(query)
             usable.append(key)
     rng = random.Random(f"{settings['seed']}:phase03:fact_dev")
     splits["fact_dev"] = rng.sample(usable, settings["fact_dev_size"])

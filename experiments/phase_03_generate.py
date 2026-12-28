@@ -13,6 +13,15 @@ from src.retrieval import PooledBM25
 OUTPUT = ROOT / "results/phase_03_predictions.local.json"
 
 
+def prediction_inputs(manifest, ids):
+    expected = {}
+    for key in ids:
+        contexts = manifest["evidence"][key]["contexts"]
+        for condition, docs in {"none": [], **contexts}.items():
+            expected[f"{key}|{condition}"] = (key, condition, docs)
+    return expected
+
+
 def generate():
     phase3 = phase3_config()
     base = json.loads(MANIFEST.read_text())
@@ -39,11 +48,7 @@ def generate():
     else:
         saved = {"fingerprint": fingerprint, "rows": {}}
 
-    expected = {}
-    for key in ids:
-        contexts = manifest["evidence"][key]["contexts"]
-        for condition, docs in {"none": [], **contexts}.items():
-            expected[f"{key}|{condition}"] = (key, condition, docs)
+    expected = prediction_inputs(manifest, ids)
     if set(saved["rows"]) - set(expected):
         raise ValueError("Unexpected rows in development prediction cache")
     pending = {key: item for key, item in expected.items() if key not in saved["rows"]}
