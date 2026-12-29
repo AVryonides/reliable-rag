@@ -8,7 +8,7 @@ An independent empirical study of whether lightweight evidence verification and 
 - Can an independent entailment gate reduce unsupported responses, and does an additional contradiction gate help when supplied sources conflict?
 - What latency and coverage costs accompany any reliability gains?
 
-The comparison is A (Qwen3 without retrieval), B (the same model with supplied evidence and prompted abstention), and C/D (post-generation verification of the **same** B outputs). Phase 3 selects operating points on development only. No held-out results are available.
+The comparison is A (Qwen3 without retrieval), B (the same model with supplied evidence and prompted abstention), and C/D (post-generation verification of the **same** B outputs). Phase 3 selected operating points on development only. Phase 4 uses frozen thresholds and reports strict benchmark outcomes, not independent grounding or factual truth.
 
 ## Reproduce Phase 2
 
@@ -51,3 +51,16 @@ After Phase 2 setup and manifest generation, cache the pinned DeBERTa checkpoint
 ```
 
 [Manifest v3](data/phase_03_manifest.json) keeps the original held-out IDs, adds ten counterfactual development IDs, and varies the conflicting evidence slot deterministically. Generation is resumable using a local prediction cache; incompatible settings or unexpected rows are rejected. Verification uses only generator-visible passages and does not regenerate candidates. [Phase 3 methods and results](report/phase_03_verification.md) document threshold selection and the masked annotation workflow. An optional paired timing probe replays two fixed development contexts without changing the saved predictions or thresholds. Do not treat development results as held-out evidence.
+
+## Phase 4: controlled held-out evaluation
+
+The [Phase 4 plan](configs/phase_04.yaml) pins the approved development artifacts, 100 refine and 50 fact held-out questions, frozen primary policies and two predeclared ablations. To reproduce an approved held-out run, keep the exact saved Phase 3 operating-points file (do not regenerate its timing fields), use the same offline model caches, and run from the project root:
+
+```sh
+.venv-phase1/bin/python -m pytest -q
+.venv-phase1/bin/python -m experiments.phase_04_run check
+.venv-phase1/bin/python -m experiments.phase_04_run generate
+.venv-phase1/bin/python -m experiments.phase_04_run verify
+```
+
+The check command performs no inference. Generation and verification resume from per-case checkpoints under ignored local cache paths; verification requires a complete generation census. The [Phase 4 report](report/phase_04_experiments.md) documents the held-out results, sensitivity analysis, and blinded annotation instructions. No independent annotation scores, statistical intervals or final research conclusions are reported in Phase 4.

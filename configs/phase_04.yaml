@@ -1,0 +1,19 @@
+seed: 42
+checksums:
+  configs/phase_02.yaml: da8151dd5a0f6f8041fe7685a78846382257324501f268cb3f70bcd78235a2f8
+  configs/phase_03.yaml: 3aa571e3efe1e94fd2be6a99901583d1334ebd0d37c4c522f4f8e90f06ad5177
+  data/phase_03_manifest.json: 1b77887b2a9d79cca73991474a01130504f837c974c645bce8c9fa6106f8f25a
+  results/phase_03_operating_points.json: 39d08a7f115e8a669186cb174a73e4d50440e294fd3290f6ca44481971144528
+counts:
+  refine_test: 100
+  fact_test: 50
+  fact_unflagged: 38
+  A: 150
+  B: 550
+policies:
+  C: {support: 0.30, contradiction: null}
+  D: {support: 0.30, contradiction: 1.00}
+  guard_only: {support: null, contradiction: null}
+  D_active: {support: 0.30, contradiction: 0.80}
+annotation:
+  per_dataset_condition: 5
