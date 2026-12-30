@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{navy}{HTML}{173954}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+pdftitle={Evidence Verification and Selective Abstention for Reliable Retrieval-Augmented Language Models},
+pdfauthor={Alexandros Vryonides}}
+\graphicspath{{../figures/}}
+\newcommand{\pct}{\%}
+\newcommand{\pp}{\,\mathrm{pp}}
+\title{\textbf{Evidence Verification and Selective Abstention for Reliable Retrieval-Augmented Language Models: An Empirical Study}}
+\author{Alexandros Vryonides\\[2pt]\small Independent research project}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{center}\small Independent technical report; not peer-reviewed and not an official Trinity College Dublin research paper.\end{center}
+\begin{abstract}
+We test whether natural language inference (NLI) can help a locally deployed retrieval-augmented language model decide when to abstain. A frozen Qwen3 generator produced 700 predictions for 150 held-out questions from the Retrieval-Augmented Generation Benchmark (RGB), with evidence spanning clean, noisy, missing, naturally retrieved, correct, conflicting and false-only conditions. All verification policies operate on identical generated candidates. The primary support gate reduced pooled strict selective risk from 45.05\pct{} to 38.97\pct{}, with a paired difference of $-6.08$ percentage points (95\pct{} cluster-bootstrap interval $[-10.64,-1.56]$), while coverage fell from 90.00\pct{} to 49.45\pct{}. At the same acceptance counts within evidence conditions, its risk advantage over random rejection of guard-eligible candidates was only $-0.49$ points $[-4.61,+3.49]$. Every one of the 32 returns accepted by the primary verifier under false-only evidence matched the supplied fake answer. A small annotation sample showed a higher proportion of supported and semantically correct responses among returns, but fewer supported and correct answers in total. Evidence agreement did not establish factual truth.
+\end{abstract}
+
+\section{Introduction}
+Retrieval-augmented generation (RAG) provides a language model with external text, but neither a retrieval score nor agreement with a passage establishes that the answer is correct. The evidence can be irrelevant, incomplete, internally inconsistent, or deliberately wrong. Selective abstention shifts the evaluation question: how often is the system wrong \emph{when it answers}, and what useful answers disappear when it declines to respond?
+
+This study evaluates a lightweight post-generation NLI pipeline under controlled evidence shifts, using a local Apple Silicon machine rather than extra generator training or repeated generation. It makes three empirical contributions: a paired benchmark protocol that holds candidate text and evidence fixed across policies; a condition-matched random-rejection comparison that separates changes in the condition mix from within-condition selection; and an analysis of the failure of evidence support as a proxy for truth under synthetic misinformation.
+
+\section{Related Work}
+Lewis et al.~\cite{lewis2020} introduced retrieval-augmented models combining parametric and non-parametric memory. RGB, introduced by Chen et al.~\cite{chen2024}, separates robustness to retrieval noise, missing evidence and counterfactual context. Self-RAG~\cite{asai2024} learns retrieval and critique through reflection tokens; the present study instead keeps the generator fixed. Yoran et al.~\cite{yoran2024} evaluate NLI-based context filtering and observe a trade-off between removing irrelevant and retaining useful passages. This study applies NLI after generation and measures that trade-off at the level of returned answers. Kamath et al.~\cite{kamath2020} frame question answering under distribution shift as a selective prediction problem; here the shift is induced by retrieval conditions, and coverage and selective risk are evaluated jointly.
+
+\section{Research Questions and Hypotheses}
+\begin{enumerate}
+\item Does conventional RAG improve strict accuracy relative to closed-book generation? We expect gains with useful evidence, not necessarily with misleading evidence.
+\item Does filtering reduce incorrect returns and improve selective risk after accounting for the consistency guard and the pattern of rejection across evidence conditions? We expect lower incorrect-return rates and lower coverage; a within-condition advantage is a separate hypothesis.
+\item Does explicitly rejecting contradictory passages add value? We compare the frozen primary policy and an active contradiction ablation.
+\item Can evidence verification protect against false-only evidence? This is a factual-correctness question, not simply a question of whether an answer agrees with its supplied passages.
+\end{enumerate}
+
+\section{Methodology}
+\subsection{Paired candidate design}
+System A generates once without retrieval. System B receives a question and its ordered evidence, then returns an answer and a self-contained claim or explicitly abstains. All downstream policies inherit B's candidate, abstention and malformed responses. A conservative answer--claim guard checks surface consistency and eligibility; it does not independently establish equivalence. The NLI verifier uses each exact generator-visible passage as premise and the candidate claim as hypothesis, preserving the hypothesis if a premise requires clipping. Given passage scores \(e_i\) for entailment and \(c_i\) for contradiction, the policy uses \(S=\max_i e_i\) and \(C_{\max}=\max_i c_i\). These are uncalibrated scores.
+
+\begin{figure}[!ht]
+\centering
+\setlength{\fboxsep}{7pt}
+\fbox{\begin{minipage}{0.94\linewidth}
+\centering\small
+\textbf{Closed book (A):} question $\longrightarrow$ Qwen3 $\longrightarrow$ answer or abstention\\[5pt]
+\textbf{Evidence route (B):} question + ordered passages $\longrightarrow$ Qwen3 $\longrightarrow$ shared answer + claim\\[5pt]
+\textbf{Post-generation:} shared candidate $\longrightarrow$ consistency guard $\longrightarrow$ per-passage NLI\\[5pt]
+One cached score set $\longrightarrow$ C, primary D and D-active; guard only uses no score threshold.
+\end{minipage}}
+\caption{Paired experimental architecture. B and its filtered variants use the exact same candidate and visible evidence; an abstention is never recovered by regenerating.}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Frozen operating points}
+Thresholds were selected on 30 refine and 10 counterfactual development questions. The rule preferred maximum coverage at selective risk at most 20\pct{}, subject to retaining at least 50\pct{} of substantive B returns; otherwise it selected lowest risk subject to the retention floor. Neither system met the risk target. The frozen fallback for C requires \(S\geq0.30\); primary D additionally requires \(C_{\max}<1.00\). Both had 31.9\pct{} development risk and 46.0\pct{} coverage. The secondary D-active analysis was fixed before held-out inference and uses \(C_{\max}<0.80\). Guard-only accepts eligible substantive B returns without a score cutoff. Held-out sweeps describe the previously defined grid and do not revise these choices.
+
+\section{Experimental Setup}
+\subsection{Data, conditions and inference}
+We used the English refine and fact subsets of RGB. Refine used 100 held-out questions with clean, noisy, missing and natural BM25 evidence; the first three were controlled passage sets. Fact used 50 different held-out questions with correct, conflicting and false-only passages. The same three ordered slots were shared across matched fact conditions, swapping only the aligned original or altered passages. Positions were seeded per question. Twelve fact cases were flagged by source review and retained in the primary set; the predeclared sensitivity analysis uses the remaining 38. The complete census was 150 A calls and 550 B calls (700 predictions). No policy regenerated answers.
+
+Inference ran on an Apple M3 with 16 GiB unified memory, using the pinned 4-bit Qwen3 checkpoint and the DeBERTa-v3-small NLI cross-encoder. Decoding was greedy with a 128-token output cap and a 3,072-token prompt budget. NLI used CPU batches and at most 512 pair tokens. Two generator outputs hit the output cap and were retained as malformed. Neither generator evidence nor held-out NLI premises required clipping. Provenance, model revisions and data digests are recorded in the accompanying repository.
+
+\subsection{Metrics and uncertainty}
+Strict accuracy is normalized whole-answer alias exact match over all cases, with nonreturns counted as incorrect for that metric. Coverage counts all substantive returns over all cases. Selective risk is the strict error fraction among returns and is undefined when no answer is returned. An incorrect-return rate instead divides by all cases. The intervals use 10,000 paired percentile bootstrap draws (seed 42), resampling question IDs and retaining all conditions and policies together; pooled draws preserve family size. The pooled estimand weights 400 refine and 150 fact contexts, not two equally weighted family means. Zero-denominator draws are excluded only for the affected ratios, with counts reported. Intervals are pointwise.
+
+For each family--condition stratum, a policy retaining \(k_s\) cases from a baseline pool with \(w_s\) wrong answers among \(n_s\) eligible responses has expected uniform-random error count \(k_sw_s/n_s\). Sum these expected errors across strata and divide by \(\sum_s k_s\). Both the acceptance counts and eligible error rates are recomputed within each bootstrap draw. We use both all substantive B candidates and guard-passing candidates as baseline pools.
+
+\section{Results}
+\subsection{Benchmark accuracy and selective risk}
+Matched B-minus-A accuracy averaged \(+39.50\pp\) [32.00, 47.00] on refine and \(+27.33\pp\) [15.33, 38.67] on fact. On false-only fact evidence the comparison reversed: \(-28.00\pp\) [$-40.00,-16.00$]. Averaging over conditions therefore does not justify a general retrieval benefit.
+\begin{table}[!ht]\centering\small
+\caption{Pooled held-out B contexts (550). Accuracy and coverage use all contexts; strict risk uses returns.}
+\begin{tabular}{lrrrr}
+\toprule Policy & Accuracy (\%) & Coverage (\%) & Risk (\%) & Correct / wrong returns\\
+\midrule
+B &49.45&90.00&45.05&272 / 223\\
+Guard only &48.55&86.18&43.67&267 / 207\\
+C and primary D &30.18&49.45&38.97&166 / 106\\
+D-active &16.00&27.82&42.48&88 / 65\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paired differences and matched-coverage comparisons}
+C reduced pooled risk relative to B by \(6.08\pp\), but its coverage fell \(40.55\pp\) [$-45.64,-35.64$] and its overall strict accuracy fell \(19.27\pp\) [$-23.64,-15.09$]. It removed 117 incorrect and 106 correct B returns. The paired risk difference was \(-7.46\pp\) [$-14.54,-0.75$] on refine and \(-1.62\pp\) [$-6.25,+2.15$] on fact. Primary C and D had identical dispositions on all 550 contexts. D-active further removed 41 incorrect and 78 correct returns relative to D; the observed increase in pooled risk was \(3.51\pp\) [$-1.17,+8.29$].
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth]{phase_05_paired_differences.pdf}
+\caption{Paired risk and coverage changes within each family and pooled, with 95\% question-cluster intervals. The two primary policies coincide.}
+\end{figure}
+
+\begin{table}[!ht]\centering\small
+\caption{Condition-matched random comparisons, pooled over 550 contexts. Differences are observed minus expected risk in percentage points.}
+\begin{tabular}{llrrl}
+\toprule Policy & Pool & Observed & Random & Difference [95\% CI]\\
+\midrule
+C & B substantive &38.97\%&40.22\%&$-1.25$ [$-5.46,+2.84$]\\
+C & Guard-passing &38.97\%&39.46\%&$-0.49$ [$-4.61,+3.49$]\\
+D-active & B substantive &42.48\%&41.14\%&$+1.35$ [$-4.70,+7.18$]\\
+D-active & Guard-passing &42.48\%&39.97\%&$+2.51$ [$-3.26,+8.22$]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The difference from unstratified random B (45.05\%) shrinks after matching acceptance counts by condition. The residual difference is small and uncertain, especially after also matching guard eligibility. A lower pooled risk for the frozen pipeline does not establish that the NLI scores improve discrimination within the matched pools.
+
+\begin{figure}[t!]\centering
+\includegraphics[width=\linewidth]{phase_05_risk_coverage.pdf}
+\caption{Retrospective fixed-grid risk--coverage analysis by family and pooled (100, 50 and 150 distinct questions). Primary and secondary operating points were fixed before testing; grid points are not newly selected thresholds.}
+\end{figure}
+\subsection{Counterfactual robustness}
+In the 50 false-only cases, B returned 39 strict fake matches, primary C/D returned 32, and D-active returned 12. C minus B was \(-14.00\pp\) [$-24.00,-6.00$] in fake returns per case, and D-active minus D was \(-40.00\pp\) [$-54.00,-26.00$]. Every accepted C/D answer (32/32), and every accepted D-active answer (12/12), matched the supplied fake. On the 38 unflagged cases the respective fake counts were 31, 24 and 8. The verifier returned fewer fakes by abstaining more; it did not return correct answers on this condition. Whole-answer matching can miss fake paraphrases. Under mixed evidence D-active returned only one answer on 50 cases; its zero observed risk is not evidence of robust performance. In 3,640 of 10,000 bootstrap replicates, its risk in that condition was undefined.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=.83\linewidth]{phase_05_counterfactual_rates.pdf}
+\caption{Strict correct and fake returns over all fact cases, showing the 50-question primary set and 38-question sensitivity subset. The same frozen policies are used in both panels.}
+\end{figure}
+
+\subsection{Annotation results}
+The sampled packets comprised 35 B contexts for grounding and 45 candidates for semantic review (the same 35 B contexts and 10 closed-book A candidates). Sampling was balanced across the seven B family--condition strata and was not conditional on verifier outcomes. The two packets exposed different evidence: grounding used question, answer, claim and shown passages; semantic review used question, answer and reference aliases. System/policy identifiers, scores and disposition mapping were withheld by the annotation interface.
+
+\textbf{Annotation assistance disclosure.} \input{annotation_disclosure.tex}
+
+\begin{table}[!ht]\centering\small
+\caption{Descriptive annotation counts. Supported and semantic-correct fractions use assessable returned answers; return coverage uses the 35 B contexts. Loss counts are relative to B on the same sampled candidates.}
+\begin{tabular}{lrrrrr}
+\toprule Policy & Coverage & Supported & Semantic correct & Supported lost & Correct lost\\
+\midrule
+B &31/35&21/31 (67.74\%)&22/31 (70.97\%)&0&0\\
+Guard only &29/35&19/29 (65.52\%)&20/29 (68.97\%)&2&2\\
+C and D &20/35&16/20 (80.00\%)&15/20 (75.00\%)&5&7\\
+D-active &11/35&9/11 (81.82\%)&9/11 (81.82\%)&12&13\\
+\bottomrule
+\end{tabular}
+\end{table}
+B's ten non-supported returns comprised two contradicted, five conflicting and three insufficient cases. C/D returned no contradicted cases, three conflicting and one insufficient; D-active had zero, one and one respectively. Guard-only retained the same non-supported counts as B. Within the semantic sample, A returned seven of ten and was labelled correct on two of those seven. Across both tasks, four sampled grounding items were not assessable and seven semantic items were unassessable (all were nonreturns); no semantic item was marked ambiguous. Three distinct B answers missed strict exact match but received correct semantic labels, and no returned strict match was labelled incorrect. Those three answers survived all four filters; counting them once per policy would overstate the number of disagreements. The higher conditional proportions therefore do not imply more supported or correct answers delivered, and neither proportion estimates full-benchmark human performance.
+
+\subsection{Local inference cost}
+The 700 generation calls summed to 42.67 minutes of measured generation time, excluding setup and checkpoint I/O. A averaged 1.94 s and B 4.13 s per call (p95 2.91 and 6.68 s). Shared verification took 77.89 s across case-scoring calls; 174 of 1,422 pair requests reused a cache entry. Fully uncached per-context NLI batch work averaged 185 ms (median 215 ms; p95 342 ms). These measures describe one hardware and software stack, not production throughput. The same NLI work is reused by all scored policies rather than charged as separate model executions.
+
+\section{Discussion}
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth]{phase_05_answer_distribution.pdf}
+\caption{Correct, incorrect and nonreturned responses for the same B candidates in the two families. Removing incorrect responses is not sufficient if useful coverage shrinks.}
+\end{figure}
+The principal result is a distinction between \emph{selective performance} and \emph{incremental discrimination}. The primary verifier returned fewer wrong answers and had lower pooled strict selective risk than conventional RAG. But after accounting for the numbers accepted within each evidence condition and the eligibility guard, the remaining risk advantage over random selection was inconclusive. The extra contradiction gate at the frozen primary cutoff did not change any decision; tightening it reduced returns substantially and was associated with higher pooled risk, without a decisive paired interval for that increase.
+
+Illustrative failures help explain why one scalar gate is fragile. A correct price answer was rejected even when multiple visible passages stated the requested amount; an unrelated distractor could dominate the contradiction maximum despite other passages supporting a correct answer. The consistency guard could also reject a digit answer whose claim used the equivalent number word. These are selected examples, not rates. Conversely, when the corpus itself repeats the fake answer, entailment can be high for an incorrect claim. Evidence attribution, NLI confidence, and factual correctness remain different targets.
+
+\section{Limitations}
+This is a fixed-model study on two curated benchmark families and one hardware platform. Controlled evidence swaps may leave synthetic artefacts. A full held-out comparison of new retrievers, thresholds or models would require new experiments. Whole-answer aliases can miss legitimate variants, and surface consistency rules can reject equivalent claims. Cluster-bootstrap intervals address finite question-sample variability, not uncertainty from benchmark curation, generated candidates, multiple comparisons or annotation. The annotation packets are small and condition-stratified; they are descriptive and do not establish population rates or inter-annotator agreement. AI involvement in annotation further limits how independently those judgments can validate the automated pipeline.
+
+\section{Conclusion and Future Work}
+Lightweight verification reduced incorrect returns but also withheld many correct answers. Its risk advantage over condition-matched random rejection was inconclusive, and every primary verified return under false-only evidence matched the supplied fake. The method is not an unconditional reliability improvement. Future work should test provenance-aware and multi-source verification, compare condition-matched gates on additional benchmarks, and collect independent blinded labels with clearly separated human and AI roles.
+
+\paragraph{Reproducibility and assistance.}
+The repository contains frozen evidence IDs, configurations, text-free outcome and annotation aggregates, and analysis scripts. Raw passages, model weights, predictions and individual annotations are not included. AI tools assisted software development, analysis tooling, and report drafting.
+
+\begin{thebibliography}{9}
+\bibitem{lewis2020}
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich K\"uttler, Mike Lewis, Wen-tau Yih, Tim Rockt\"aschel, Sebastian Riedel, and Douwe Kiela. 2020.
+Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.
+\emph{Advances in Neural Information Processing Systems}, 33.
+\url{https://arxiv.org/abs/2005.11401}.
+\bibitem{chen2024}
+Jiawei Chen, Hongyu Lin, Xianpei Han, and Le Sun. 2024.
+Benchmarking Large Language Models in Retrieval-Augmented Generation.
+\emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 38(16):17754--17762.
+\href{https://doi.org/10.1609/aaai.v38i16.29728}{doi:10.1609/aaai.v38i16.29728}.
+\bibitem{asai2024}
+Akari Asai, Zeqiu Wu, Yizhong Wang, Avirup Sil, and Hannaneh Hajishirzi. 2024.
+Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection.
+\emph{International Conference on Learning Representations}.
+\url{https://openreview.net/forum?id=hSyW5go0v8}.
+\bibitem{yoran2024}
+Ori Yoran, Tomer Wolfson, Ori Ram, and Jonathan Berant. 2024.
+Making Retrieval-Augmented Language Models Robust to Irrelevant Context.
+\emph{International Conference on Learning Representations}.
+\url{https://arxiv.org/abs/2310.01558}.
+\bibitem{kamath2020}
+Amita Kamath, Robin Jia, and Percy Liang. 2020.
+Selective Question Answering under Domain Shift.
+\emph{Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics}, 5684--5696.
+\href{https://doi.org/10.18653/v1/2020.acl-main.503}{doi:10.18653/v1/2020.acl-main.503}.
+\end{thebibliography}
+\end{document}

@@ -1,66 +1,66 @@
-# Evidence Verification and Selective Abstention for Reliable RAG
+# Evidence Verification and Selective Abstention for Reliable Retrieval-Augmented Language Models
 
-An independent empirical study of whether lightweight evidence verification and selective abstention improve factual reliability when retrieval is incomplete, noisy, or misleading. Inference runs locally on Apple Silicon.
+**Alexandros Vryonides · Independent research project**
+[Research report (PDF)](report/research_report.pdf) · [LaTeX source](report/research_report.tex) · [Statistical results](results/phase_05_statistics.json) · [Annotation aggregates](results/phase_06_annotation_aggregates.json)
 
-## Research questions
+This is an independent technical report, not a peer-reviewed publication or an official Trinity College Dublin paper.
 
-- How do factual accuracy, coverage, and selective risk change when retrieval is noisy, missing support, unmanipulated, or counterfactual?
-- Can an independent entailment gate reduce unsupported responses, and does an additional contradiction gate help when supplied sources conflict?
-- What latency and coverage costs accompany any reliability gains?
+## Research question
 
-The comparison is A (Qwen3 without retrieval), B (the same model with supplied evidence and prompted abstention), and C/D (post-generation verification of the **same** B outputs). Phase 3 selected operating points on development only. Phase 4 uses frozen thresholds and reports strict benchmark outcomes, not independent grounding or factual truth.
+Can a lightweight verifier help a retrieval-augmented language model decide **when not to answer**? The study separates three questions: whether retrieval improves strict accuracy, whether NLI selects better answers than condition-matched rejection, and whether evidence agreement protects against misleading evidence.
 
-## Reproduce Phase 2
+## Design
 
-1. On Apple Silicon, create a Python 3.11 virtual environment and install the pinned packages in [requirements.txt](requirements.txt). The commands below use the original environment name.
-2. Follow [Phase 1 setup](report/phase_01_setup.md) to fetch the pinned RGB English JSON Lines files into `data/raw/` and cache the pinned Qwen3 snapshot under `.cache/huggingface/`. The preparation script verifies the raw file checksums. RGB is CC BY-NC-SA 4.0; raw documents and model weights are not redistributed here.
-3. From the repository root:
+```text
+Question ────────────────────► Qwen3 ──► closed-book answer (A)
+Question + ordered evidence ─► Qwen3 ──► shared RAG answer and claim (B)
+                                              │
+                                     consistency guard
+                                              │
+                               cached passage-by-claim NLI
+                                              │
+                                   C / primary D / D-active
+```
+
+All filtered policies reuse the exact same B candidate and visible evidence. On **150 held-out questions**, there were **700 predictions**: 150 closed-book and 550 evidence-conditioned. Refine evaluated clean, noisy, missing, and natural BM25 conditions; fact evaluated correct, conflicting, and false-only evidence. Thresholds were selected on a separate 40-question development set and frozen before test inference. Neither primary verifier met the 20% development selective-risk target. Test uncertainty uses 10,000 paired, family-stratified question-cluster resamples.
+
+## Results
+
+Pooled estimates below describe 550 repeated held-out contexts, not 550 independent questions.
+
+| Policy | Strict accuracy | Coverage | Selective risk among returns |
+|---|---:|---:|---:|
+| Conventional RAG B | 49.45% | 90.00% | 45.05% |
+| Consistency guard only | 48.55% | 86.18% | 43.67% |
+| Primary verified C and D | 30.18% | 49.45% | 38.97% |
+| Secondary D-active | 16.00% | 27.82% | 42.48% |
+
+- C minus B pooled risk was **−6.08 percentage points** (95% paired CI −10.64 to −1.56), but C returned 106 fewer correct answers.
+- Compared with **condition-matched random acceptance from the guard-passing pool**, C's risk difference was **−0.49 points** (95% CI −4.61 to +3.49): an incremental benefit was not established.
+- Primary C and D made identical decisions. D-active returned fewer wrong answers but had higher observed pooled risk and lower coverage than primary D.
+- Every primary verified answer returned with false-only evidence matched the fake answer (**32/32**). Evidence agreement did not establish factual truth.
+
+The small annotation sample returned 31, 20 and 11 of the same 35 B contexts for B, C/D and D-active. Grounding-supported fractions were **21/31, 16/20, and 9/11**; assessable semantic-correct fractions were **22/31, 15/20, and 9/11**. Higher conditional proportions came with fewer supported and correct answers delivered. Three distinct B answers were semantically correct despite missing the strict benchmark aliases. These are descriptive annotation counts, not full-dataset performance.
+
+**Figures:** [risk–coverage](figures/phase_05_risk_coverage.pdf) · [paired intervals](figures/phase_05_paired_differences.pdf) · [return distributions](figures/phase_05_answer_distribution.pdf) · [counterfactual outcomes](figures/phase_05_counterfactual_rates.pdf) · [latency](figures/phase_05_latency.pdf)
+
+## Reproduce the analysis
+
+With Python 3.11 in an isolated environment on Apple Silicon:
 
 ```sh
-/opt/homebrew/bin/python3.11 -m venv .venv-phase1
+python3.11 -m venv .venv-phase1
 .venv-phase1/bin/python -m pip install --only-binary=:all: -r requirements.txt
-.venv-phase1/bin/python -m experiments.phase_02_prepare
 .venv-phase1/bin/python -m pytest -q
-.venv-phase1/bin/python -m experiments.phase_02_pilot
+.venv-phase1/bin/python -m experiments.phase_05_analysis
+.venv-phase1/bin/python -m experiments.phase_05_figures
 ```
 
-The last command runs offline on the first six frozen refine development IDs only. It writes ignored local output that may contain text from the source passages. It does not evaluate either held-out split. Read [Phase 2 baselines](report/phase_02_baselines.md) for pilot measurements, split decisions, and the independent evidence annotation rubric.
+These analysis commands do not run inference. The public-ready annotation aggregate can be inspected without raw labels; reproducing that export with `experiments.phase_06_annotations` requires the completed private local files. For data/model setup and the checkpointed inference protocol, see [Phase 1 setup](report/phase_01_setup.md) and [Phase 4 experiments](report/phase_04_experiments.md). See the [Phase 5 methods](report/phase_05_analysis.md) for definitions, failure analysis and the annotation workflow. To compile the paper with TeX Live, run `latexmk -pdf research_report.tex` from the [report directory](report/).
 
-## Repository layout
+## Attribution, limitations and disclosure
 
-| Location | Role |
-|---|---|
-| [configs/](configs/) | Seed, pins, retrieval/generation settings and source-index review decisions |
-| [data/](data/) | Text-free split and evidence manifest; raw downloads are ignored |
-| [src/](src/) | Dataset preparation, BM25, A/B generation and reference-answer metrics |
-| [experiments/](experiments/) | Reproducible preparation, smoke tests and development pilot commands |
-| [tests/](tests/) | Unit tests for evaluation, parser, retrieval, and evidence construction |
-| [results/](results/), [figures/](figures/) | Local run outputs and future figures |
-| [report/](report/) | Methods, observations and research limitations |
-
-## Reproduce Phase 3 (development only)
-
-After Phase 2 setup and manifest generation, cache the pinned DeBERTa checkpoint as described in [Phase 1 setup](report/phase_01_setup.md). Then run:
-
-```sh
-.venv-phase1/bin/python -m src.protocol
-.venv-phase1/bin/python -m pytest -q
-.venv-phase1/bin/python -m experiments.phase_03_generate
-.venv-phase1/bin/python -m experiments.phase_03_verify
-.venv-phase1/bin/python -m experiments.phase_03_profile
-```
-
-[Manifest v3](data/phase_03_manifest.json) keeps the original held-out IDs, adds ten counterfactual development IDs, and varies the conflicting evidence slot deterministically. Generation is resumable using a local prediction cache; incompatible settings or unexpected rows are rejected. Verification uses only generator-visible passages and does not regenerate candidates. [Phase 3 methods and results](report/phase_03_verification.md) document threshold selection and the masked annotation workflow. An optional paired timing probe replays two fixed development contexts without changing the saved predictions or thresholds. Do not treat development results as held-out evidence.
-
-## Phase 4: controlled held-out evaluation
-
-The [Phase 4 plan](configs/phase_04.yaml) pins the approved development artifacts, 100 refine and 50 fact held-out questions, frozen primary policies and two predeclared ablations. To reproduce an approved held-out run, keep the exact saved Phase 3 operating-points file (do not regenerate its timing fields), use the same offline model caches, and run from the project root:
-
-```sh
-.venv-phase1/bin/python -m pytest -q
-.venv-phase1/bin/python -m experiments.phase_04_run check
-.venv-phase1/bin/python -m experiments.phase_04_run generate
-.venv-phase1/bin/python -m experiments.phase_04_run verify
-```
-
-The check command performs no inference. Generation and verification resume from per-case checkpoints under ignored local cache paths; verification requires a complete generation census. The [Phase 4 report](report/phase_04_experiments.md) documents the held-out results, sensitivity analysis, and blinded annotation instructions. No independent annotation scores, statistical intervals or final research conclusions are reported in Phase 4.
+- **Dataset:** Chen et al.'s [RGB benchmark](https://doi.org/10.1609/aaai.v38i16.29728), official [data repository](https://github.com/chen700564/RGB); see the pinned commit, checksums and **CC BY-NC-SA 4.0** terms in [dataset provenance](report/phase_01_setup.md#rgb-provenance).
+- **Models:** [MLX Community Qwen3-4B-Instruct-2507 4-bit](https://huggingface.co/mlx-community/Qwen3-4B-Instruct-2507-4bit) and [Sentence Transformers DeBERTa NLI cross-encoder](https://huggingface.co/cross-encoder/nli-deberta-v3-small). Exact revisions are recorded in the [generation configuration](configs/phase_02.yaml) and [verifier configuration](configs/phase_03.yaml).
+- **Limits:** one generator and verifier, curated English evidence, synthetic substitutions, alias-sensitive exact match and a small stratified annotation sample. No general reliability or independent human-validation claim is made. Raw datasets, weights, source-containing predictions and individual annotations remain local and untracked.
+- **AI disclosure:** AI tools assisted software development, analysis tooling and report drafting. The author confirmed AI assistance with annotation judgments; the tool, scope and responsibility for final labels are pending confirmation. The annotations should not be read as AI-independent judgments.
